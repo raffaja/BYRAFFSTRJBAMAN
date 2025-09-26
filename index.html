@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Payment by RAFFSTR</title>
+  <meta name="description" content="Payment by RAFFSTR — Dana & GoPay. Informasi pembayaran resmi."/>
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --panel:#0f0f0f;
+      --muted:#bfbfbf;
+      --accent:#ffffff;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --shadow: 0 6px 18px rgba(0,0,0,0.6);
+      --success: #00b894;
+    }
+    /* Reset */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg),#060606 70%);
+      color:var(--accent);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:920px;
+      border-radius:18px;
+      background:linear-gradient(180deg,var(--panel),#050505);
+      padding:28px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:20px;
+    }
+
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+
+    .logo{
+      width:62px;
+      height:62px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#ffffff15,#ffffff06);
+      display:grid;
+      place-items:center;
+      border:1px solid rgba(255,255,255,0.04);
+      font-weight:700;
+      font-size:18px;
+      color:var(--accent);
+      letter-spacing:1px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.6) inset;
+    }
+
+    h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:0.6px;
+    }
+
+    p.lead{
+      margin:2px 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    nav.actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--accent);
+      padding:8px 12px;
+      border-radius:10px;
+      font-size:13px;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      transition:all .16s ease;
+    }
+    .btn:hover{ transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,0.5); }
+
+    main{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:20px;
+      align-items:start;
+    }
+
+    /* left content */
+    .intro{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), var(--glass));
+      padding:18px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .intro h2{ margin:0 0 8px 0; font-size:18px; }
+    .intro p{ margin:0; color:var(--muted); font-size:14px; line-height:1.5 }
+
+    /* payment panel list */
+    .payments{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      margin-top:16px;
+    }
+
+    .card{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:12px;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .svc{
+      width:64px;
+      height:64px;
+      border-radius:10px;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      color:var(--bg);
+      background:#fff; /* make light logo area for contrast */
+      flex-shrink:0;
+    }
+
+    .meta{
+      flex:1;
+      min-width:0;
+    }
+    .meta .name{ font-weight:700; font-size:15px; }
+    .meta .desc{ color:var(--muted); font-size:13px; margin-top:4px; }
+
+    .actions-row{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      margin-left:12px;
+    }
+
+    .copy-btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      padding:8px;
+      border-radius:10px;
+      cursor:pointer;
+      color:var(--accent);
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      font-size:13px;
+    }
+
+    .num{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+      font-size:14px;
+      color:var(--accent);
+      margin-top:6px;
+    }
+
+    .note{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* right panel - summary / QR placeholder */
+    aside.summary{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.03);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .qr{
+      width:100%;
+      aspect-ratio:1/1;
+      border-radius:10px;
+      background:repeating-linear-gradient(45deg,#fff 0 2px, rgba(255,255,255,0.02) 2px 8px);
+      display:grid;
+      place-items:center;
+      color:#111;
+      font-weight:700;
+    }
+
+    .small{ font-size:13px; color:var(--muted) }
+
+    footer{
+      margin-top:18px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      main{ grid-template-columns:1fr; }
+      .brand .logo{width:54px;height:54px}
+    }
+
+    /* success toast */
+    .toast{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      background:linear-gradient(180deg,var(--success),#00a176);
+      color:#042114;
+      padding:10px 14px;
+      border-radius:10px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.6);
+      font-weight:600;
+      transform:translateY(20px);
+      opacity:0;
+      pointer-events:none;
+      transition:all .28s ease;
+    }
+    .toast.show{ opacity:1; transform:none; pointer-events:auto; }
+
+    /* accessibility focus */
+    .btn:focus, .copy-btn:focus{ outline:3px solid rgba(255,255,255,0.06); outline-offset:3px; }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main" aria-labelledby="page-title">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">RS</div>
+        <div>
+          <h1 id="page-title">Payment by RAFFSTR</h1>
+          <p class="lead">Pembayaran resmi • Pilih metode dan salin nomor</p>
+        </div>
+      </div>
+
+      <nav class="actions" aria-label="Aksi">
+        <button class="btn" onclick="printPage()" title="Cetak halaman">🖨️ Cetak</button>
+        <button class="btn" onclick="downloadVCard()" title="Simpan kontak">📥 Simpan Kontak</button>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <div class="intro" aria-labelledby="intro-title">
+          <h2 id="intro-title">Instruksi Pembayaran</h2>
+          <p>Silakan transfer atau top-up ke salah satu metode di bawah. Setelah membayar, simpan bukti pembayaran dan berikan detail ke pihak terkait.</p>
+
+          <div class="payments" aria-live="polite">
+            <!-- DANA -->
+            <div class="card" role="group" aria-label="Dana">
+              <div class="svc" aria-hidden="true">DANA</div>
+              <div class="meta">
+                <div class="name">Dana</div>
+                <div class="desc">Nomor akun</div>
+                <div class="num" id="num-dana">083867468118</div>
+                <div class="note">N/A: Lip</div>
+              </div>
+              <div class="actions-row">
+                <button class="copy-btn" onclick="copyText('083867468118', 'Dana')" title="Salin nomor Dana">📋 Salin</button>
+                <button class="copy-btn" onclick="openDial('083867468118')" title="Buka panggilan/WA (pada perangkat mendukung)">📞 Hubungi</button>
+              </div>
+            </div>
+
+            <!-- GOPAY -->
+            <div class="card" role="group" aria-label="GoPay">
+              <div class="svc" aria-hidden="true">GP</div>
+              <div class="meta">
+                <div class="name">GoPay</div>
+                <div class="desc">Nomor akun</div>
+                <div class="num" id="num-gopay">083893476377</div>
+                <div class="note">N/A: RAFFSTR</div>
+              </div>
+              <div class="actions-row">
+                <button class="copy-btn" onclick="copyText('083893476377', 'GoPay')" title="Salin nomor GoPay">📋 Salin</button>
+                <button class="copy-btn" onclick="openDial('083893476377')" title="Buka panggilan/WA (pada perangkat mendukung)">📞 Hubungi</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <footer>
+          <div>© <strong>RAFFSTR</strong></div>
+          <div class="small">Harap verifikasi nominal & keterangan sebelum transfer.</div>
+        </footer>
+      </section>
+
+      <aside class="summary" aria-labelledby="summary-title">
+        <h3 id="summary-title" style="margin:0">Ringkasan</h3>
+        <div class="small">Metode pembayaran resmi RAFFSTR — Gunakan tombol <strong>Salin</strong> untuk menyalin nomor dengan cepat.</div>
+
+        <div style="display:flex;gap:10px;align-items:center;">
+          <div style="flex:1">
+            <div style="color:var(--muted);font-size:13px">Dana</div>
+            <div style="font-weight:700;font-family:ui-monospace,monospace">083867468118</div>
+          </div>
+          <div style="flex:1">
+            <div style="color:var(--muted);font-size:13px">GoPay</div>
+            <div style="font-weight:700;font-family:ui-monospace,monospace">083893476377</div>
+          </div>
+        </div>
+
+        <div>
+          <div style="color:var(--muted);font-size:13px;margin-bottom:8px">QR / Bukti Pembayaran</div>
+          <div class="qr" aria-hidden="true">QR Placeholder</div>
+          <div class="small" style="margin-top:8px">Untuk menambahkan QR, gantikan area ini dengan gambar QR yang di-generate dari nomor/akun.</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Tersalin ke clipboard</div>
+
+  <script>
+    // Copy to clipboard with feedback
+    function copyText(text, label){
+      if(!navigator.clipboard){
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); showToast(label + ' disalin'); } catch(e){ alert('Salin: ' + text); }
+        ta.remove();
+        return;
+      }
+      navigator.clipboard.writeText(text).then(()=>{
+        showToast(label + ' disalin');
+      }).catch((err)=>{
+        alert('Gagal menyalin: ' + text);
+      });
+    }
+
+    function showToast(msg){
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._h);
+      t._h = setTimeout(()=> t.classList.remove('show'), 2500);
+    }
+
+    function openDial(number){
+      // opens default dialer/whatsapp if available
+      const tel = 'https://wa.me/' + sanitize(number);
+      window.open(tel, '_blank');
+    }
+
+    function sanitize(s){
+      return s.replace(/[^0-9]/g,'');
+    }
+
+    function printPage(){ window.print(); }
+
+    // Optional: create vCard download for contact
+    function downloadVCard(){
+      const name = 'RAFFSTR';
+      const tel1 = '083867468118';
+      const tel2 = '083893476377';
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:'+name,
+        'TEL;TYPE=CELL:'+tel1,
+        'TEL;TYPE=CELL:'+tel2,
+        'ORG:RAFFSTR',
+        'NOTE:Payment methods - Dana & GoPay',
+        'END:VCARD'
+      ].join('\\n');
+
+      const blob = new Blob([vcard], {type:'text/vcard'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'raffstr.vcf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Kontak disimpan');
+    }
+
+    // Accessibility: allow copy via keyboard if focused and Enter pressed
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter' && document.activeElement && document.activeElement.classList.contains('copy-btn')){
+        document.activeElement.click();
+      }
+    });
+  </script>
+</body>
+</html>
